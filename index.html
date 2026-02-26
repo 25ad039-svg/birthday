@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Only For You 💕</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(180deg,#ff9acb,#ff5fa2);
+  overflow:hidden;
+  color:#fff;
+}
+.screen{
+  display:none;
+  min-height:100vh;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+}
+.active{display:flex}
+.card{
+  background:rgba(255,255,255,0.25);
+  backdrop-filter:blur(14px);
+  padding:30px;
+  border-radius:28px;
+  max-width:520px;
+  width:100%;
+  box-shadow:0 0 35px rgba(255,0,120,.6);
+  animation:glow 2.5s infinite alternate;
+}
+@keyframes glow{
+  from{box-shadow:0 0 20px rgba(255,0,120,.5)}
+  to{box-shadow:0 0 45px rgba(255,120,180,.9)}
+}
+button{
+  background:linear-gradient(45deg,#ff2f7a,#ff7eb3);
+  border:none;
+  padding:14px 34px;
+  border-radius:30px;
+  color:white;
+  font-size:17px;
+  margin-top:22px;
+  cursor:pointer;
+}
+input{
+  padding:14px;
+  border-radius:25px;
+  border:none;
+  width:100%;
+  text-align:center;
+  font-size:16px;
+}
+.heart{
+  position:absolute;
+  bottom:-20px;
+  font-size:22px;
+  animation:float 7s linear infinite;
+}
+@keyframes float{
+  from{transform:translateY(0)}
+  to{transform:translateY(-120vh)}
+}
+#count{font-size:80px;}
+.type{
+  white-space:pre-wrap;
+  border-right:2px solid white;
+  animation:blink 1s infinite;
+}
+@keyframes blink{
+  50%{border-color:transparent}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 AUDIO (YOUR FILE) -->
+<audio id="bgm" src="mysong.mp3" loop></audio>
+
+<script>
+setInterval(()=>{
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="💗";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},450);
+</script>
+
+<!-- PAGE 1 -->
+<div class="screen active" id="p1">
+  <div class="card">
+    <h3>En azhagiyeee 🤌🏻💖✨</h3>
+    <p>I am the only one person,<br>call you like this… 💕</p>
+    <input id="pwd" placeholder="Password">
+    <button onclick="checkPwd()">Enter ➜</button>
+    <p id="err"></p>
+  </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="screen" id="p2">
+  <div class="card">
+    <h1 id="count">3</h1>
+  </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="screen" id="p3">
+  <div class="card">
+    <h2>A Cutiepie born today,</h2>
+    <h3>24 years ago! 💖</h3>
+    <button onclick="show('p4')">Start ➜</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="screen" id="p4">
+  <div class="card">
+    <img src="cake.png" width="260">
+    <button onclick="show('p6')">Next ➜</button>
+  </div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="screen" id="p6">
+  <div class="card">
+    <h2>🎁 Birthday Greeting Card</h2>
+    <button onclick="show('p7');typeText('t1',text1)">Open ➜</button>
+  </div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="screen" id="p7">
+  <div class="card">
+    <pre id="t1" class="type"></pre>
+    <button onclick="show('p8');typeText('t2',text2)">Next ➜</button>
+  </div>
+</div>
+
+<!-- PAGE 8 -->
+<div class="screen" id="p8">
+  <div class="card">
+    <pre id="t2" class="type"></pre>
+    <button onclick="show('p9')">Next ➜</button>
+  </div>
+</div>
+
+<!-- PAGE 9 -->
+<div class="screen" id="p9">
+  <div class="card">
+    <div class="firework">🎆</div>
+    <img src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" width="160">
+    <p>Lots of Love For You 💗</p>
+    <p>Once again,<br>Hope you loved your surprise 💝<br>Happy Birthday! 🎉</p>
+    <button onclick="location.reload()">🔁 Replay</button>
+  </div>
+</div>
+
+<script>
+const bgm=document.getElementById("bgm");
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function checkPwd(){
+  if(pwd.value==="oii"){
+    bgm.play();
+    show('p2');
+    let n=3;
+    count.innerText=n;
+    const i=setInterval(()=>{
+      n--; count.innerText=n;
+      if(n===0){clearInterval(i);show('p3')}
+    },1000);
+  }else err.innerText="Only you can open this ❤️";
+}
+
+const text1=`A Letter to My Love ❤️
+
+My Dearest Sakthi,
+
+
+On 27th February 2002, the world was blessed with the most beautiful soul —
+and years later, I was blessed enough to have you in my life.
+
+From the moment you walked into my world,
+everything changed.
+
+Your smile is my favorite sunrise.
+Your love is my greatest gift.
+‘Mooditu poo’ — the cutest way to pretend you don’t care.”
+Everytime you say “mooditu poo”,
+don’t worry…
+I’ll just stand there quietly,
+smiling like an idiot,
+
+Maybe in the next life, or in another universe, I’ll be your dude. ✨
+
+Happy Birthday, my love.`;
+
+const text2=`Oii 💕
+Come closer… this is from my heart 🌸
+I call you Oii not just as a name —
+but as a feeling that lives in my heart.
+
+From the day you entered my life,
+everything became warmer, calmer,
+and more meaningful.
+
+Your smile has a way of fixing my worst days.
+Talking to you = instant happiness ✨
+
+You are my comfort when the world feels heavy,
+and my happiness without any reason.
+
+On 27th February 2002,
+something beautiful was born —
+and one day, it became my world.
+
+Today, I don’t just celebrate your birthday.
+I celebrate you.
+
+No matter where life takes us,
+know this —
+my heart chooses you, every single day.
+Today, tomorrow, and always.
+
+Stay the same.
+Stay amazing.
+
+With all my love,
+yours......
+❤️Leo❤️`;
+
+function typeText(id,text){
+  let i=0;
+  const el=document.getElementById(id);
+  el.innerHTML="";
+  const t=setInterval(()=>{
+    el.innerHTML+=text.charAt(i);
+    i++;
+    if(i===text.length) clearInterval(t);
+  },40);
+}
+</script>
+
+</body>
+</html>
